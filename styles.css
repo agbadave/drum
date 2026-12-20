@@ -1,37 +1,61 @@
 body {
   background-color: grey;
-
-}
-.btn {
-  margin: 20px 20px;
-  padding: 50px 50px;
-  font-size: 100px;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
 }
 
 #title {
- font-size: 100px;
- padding: 50px 50px;
+  font-size: 100px;
+  padding: 50px 50px;
+  margin: 0;
+}
+
+.set {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  margin: 20px;
+  width: 200px;
+  height: 200px;
+  font-size: 100px;
+  color: #DA0463;
+  font-weight: bold;
+  border: 6px solid #404B69;
+  border-radius: 20px;
+  background-color: white;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  box-shadow: 0 3px 4px 0 #011f3f;
+  transition: transform 0.05s, opacity 0.05s;
+}
+
+.pressed {
+  transform: scale(0.92);
+  opacity: 0.6;
+  box-shadow: 0 0 20px 0 #DBEDF3;
 }
 
 footer {
-   text-align: center;
-   color: #DBEDF3;
-   font-family: sans-serif;
+  text-align: center;
+  color: #DBEDF3;
+  font-family: sans-serif;
+  margin-top: 30px;
 }
 
-.D {
-  background-image: url("img/crash.png");
-}
-.a {
-  background-image: url("img/kick.png");
-}
+/* Each pad's image matches the sound it plays */
+.D { background-image: url("img/crash.png"); }
+.a { background-image: url("img/kick.png"); }
+.v { background-image: url("img/snare.png"); }
+.i { background-image: url("img/tom1.png"); }
+.d { background-image: url("img/tom2.png"); }
 
-.v{
-  background-image: url("img/snare.png");
-}
-.i{
-  background-image: url("img/tom1.png");
-}
-.d{
-  background-image: url("img/tom2.png");
+/* Phones */
+@media (max-width: 600px) {
+  #title { font-size: 50px; padding: 20px; }
+  .btn { width: 120px; height: 120px; font-size: 60px; margin: 10px; }
 }

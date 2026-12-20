@@ -1,41 +1,41 @@
-var noOfButtons =  document.querySelectorAll(".btn").length;
+// Map each pad letter to its drum sound. The letters spell "David".
+// Keyboard: "d" plays Tom 2, Shift+D ("D") plays the crash.
+var sounds = {
+  "D": "recordings/crash.mp3",
+  "a": "recordings/kick-bass.mp3",
+  "v": "recordings/snare.mp3",
+  "i": "recordings/tom-1.mp3",
+  "d": "recordings/tom-2.mp3"
+};
 
-for (i = 0; i < noOfButtons; i++) {
-  document.querySelectorAll(".btn")[i].addEventListener("click", alapo);
+var buttons = document.querySelectorAll(".btn");
+
+for (var i = 0; i < buttons.length; i++) {
+  buttons[i].addEventListener("click", function () {
+    playPad(this.innerHTML);
+  });
 }
 
+document.addEventListener("keydown", function (event) {
+  if (event.repeat) return;
+  playPad(event.key);
+});
 
+function playPad(key) {
+  var file = sounds[key];
+  if (!file) return;
 
+  var audio = new Audio(file);
+  audio.play();
+  animatePad(key);
+}
 
-function alapo() {
-  var buttons = this.innerHTML;
-  switch (buttons) {
-   case "D":
-     var dave1 = new Audio("recordings/crash.mp3");
-     dave1.play();
-   break;
+function animatePad(key) {
+  var pad = document.querySelector(".btn." + key);
+  if (!pad) return;
 
-   case "a":
-     var dave2 = new Audio("recordings/tom-2.mp3");
-     dave2.play();
-   break;
-
-   case "v":
-     var dave3 = new Audio("recordings/tom-3.mp3");
-     dave3.play();
-   break;
-
-   case "i":
-     var dave4 = new Audio("recordings/tom-4.mp3");
-     dave4.play();
-   break;
-
-   case "d":
-     var dave5 = new Audio("recordings/tom-1.mp3");
-     dave5.play();
-   break;
-
-   default:
-
- }
+  pad.classList.add("pressed");
+  setTimeout(function () {
+    pad.classList.remove("pressed");
+  }, 100);
 }
