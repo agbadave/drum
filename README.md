@@ -6,10 +6,9 @@ The five pads spell out **D-a-v-i-d**, and each one plays a different drum sampl
 
 ## Demo
 
-Open `index.html` in any modern browser. No build step or install is needed.
+**Live demo: https://agbadave.github.io/drum/**
 
-<!-- If you enable GitHub Pages for this repo, put the live link here:
-Live demo: https://agbadave.github.io/drum/ -->
+Or open `index.html` in any modern browser. No build step or install is needed.
 
 ## How it works
 
@@ -49,7 +48,7 @@ cd drum
 - [x] Each pad's image matches the sound it plays
 - [x] Pad animation when a sound plays
 - [x] Responsive layout for phones
-- [ ] Live demo on GitHub Pages
+- [x] Live demo on GitHub Pages
 - [ ] Add pads for the unused toms (tom-3, tom-4)
 - [ ] Record and play back a beat
 
